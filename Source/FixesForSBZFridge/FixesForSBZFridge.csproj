@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net48</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<LangVersion>latest</LangVersion>
+
+		<ReferenceDir>..\..\..\..\RimWorldWin64_Data\Managed</ReferenceDir>
+		<OutputCopyDir>..\..\1.6\Assemblies</OutputCopyDir>
+	</PropertyGroup>
+	
+	<ItemGroup Condition="Exists('$(ReferenceDir)')">
+		<Reference Include="Assembly-CSharp">
+			<HintPath>$(ReferenceDir)\Assembly-CSharp.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine">
+			<HintPath>$(ReferenceDir)\UnityEngine.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.CoreModule">
+			<HintPath>$(ReferenceDir)\UnityEngine.CoreModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="AdaptiveStorage">
+			<HintPath>..\..\..\3033901359\1.6\Assemblies\AdaptiveStorageFramework.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <PackageReference Include="Lib.Harmony" Version="2.4.1" />
+	</ItemGroup>
+	
+	<Target Name="CopyDll" AfterTargets="Build">
+		<Message Text="Copying $(OutputPath)$(AssemblyName).dll to $(OutputCopyDir)" Importance="High" />
+		<Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(OutputCopyDir)" SkipUnchangedFiles="true" />
+	</Target>
+</Project>
